@@ -5,5 +5,17 @@
   "description": "The user site root.",
   "status": "working",
   "display": false,
-  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog"
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "Site-wide offline script for every repo (network first; saved copy offline; Save for offline messages from the hub)",
+      "where": "sw.js",
+      "use": "Registered by games/app.js with scope '/'. Repos with their own sw.js keep theirs. Bump CACHE only to throw all saved copies away."
+    },
+    {
+      "what": "Kill switch for the site-wide offline script",
+      "where": "sw-off.js",
+      "use": "If sw.js ever breaks the site: cp sw-off.js sw.js, commit, push. Phones drop the app's saved copies (ddapp-*) and the script on their next visit."
+    }
+  ]
 }
