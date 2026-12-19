@@ -155,7 +155,9 @@ async function savePages(urls, files, port) {
       try {
         const got = await saveOne(cache, href);
         /* a page's files, and the files its same-site scripts name; one step deep is enough */
-        if (got && depth < 2 && new URL(href).origin === location.origin) for (const r of refsIn(got.text, href, got.kind, page)) push(r, depth + 1, page);
+        /* Google Fonts style sheets are followed too, at any depth, so the font files they name are saved */
+        const from = new URL(href);
+        if (got && ((depth < 2 && from.origin === location.origin) || (got.kind === "css" && FONT_HOSTS.includes(from.hostname)))) for (const r of refsIn(got.text, href, got.kind, page)) push(r, depth + 1, page);
         /* only a page that could not be saved counts as a failure: guessed file names may not exist */
         if (!got && depth === 0 && !(await cache.match(pageKey(href)))) failed++;
       } catch (err) { if (depth === 0) failed++; }

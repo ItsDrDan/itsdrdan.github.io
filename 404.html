@@ -8,10 +8,17 @@
 /* itsdrdan.github.io: fixes wrong capitalization in addresses (e.g. /mcat -> /MCAT/)
    and sends the bare address to the chemistry Study Hub. */
 (function () {
-  var REPOS = ["MCAT","games","labpractical","questionbank","retakeprepCHEM3A","textbook","finalexam","enzymes","chem1bready",
-    "quantumchemistry","organic","ionicformula","polyatomic","elements","metric","redox","golinks","algebratrainer","stoichiometry",
-    "lipids","gaslaws","thermochemistry","organicreactions","pHcharge","aminoacids","reactions","lewisstructures","stereochemistry",
-    "moles","functionalgroups","demonstrations","nucleicacids","metabolism","carbohydrates","sigfig","teas","IMF","bondingtheories"];
+  /* every ItsDrDan repo with a GitHub Pages site (2026-12-18); add new repos here */
+  var REPOS = ["acidbase","algebratrainer","aminoacids","bondingtheories","buffertower","carbohydrates","carboncosmos",
+    "chem1bready","chem3alabs","CHEM3Atextbook","chem3b-lab-manual","chem3blabs","chemistry-hub","chiralitypilot",
+    "collegeplaybook","coordination","demos","dosage","electronstacker","elements","enzymes","equilibrium",
+    "facultypath","finalexam","functionalgroups","games","gaslaws","gaspinball","golinks","IMF","ioniccompound",
+    "ionicformula","kinetics","kvk","labpractical","lewisstructures","limitingfactory","lipids","MCAT","metabolism",
+    "metric","molekyway","moles","nuclear","nucleicacids","oldyoutube","organic","organicreactions","periodicpursuit",
+    "periodictrends","pHcharge","polyatomic","quantumchemistry","questionbank","reactionrunner","reactions","redox",
+    "retakeprepCHEM1A","retakeprepCHEM3A","saltmine","shapeshifter","sigfig","sigfigslice","solids","stereochemistry",
+    "stoichiometry","syllabus","teas","textbook","thermochemistry","trailmixture","virtuallabs","virtualpractical",
+    "youtube"];
   var ALIAS = {"premed":"MCAT","pulse":"MCAT/practice.html","hub":"games","studyhub":"games","nursing":"teas","scrubin":"teas/practice.html"};
   var parts = location.pathname.replace(/^\/+/, "").split("/");
   var first = (parts.shift() || "").toLowerCase();
